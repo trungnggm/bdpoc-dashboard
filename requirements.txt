@@ -1,0 +1,11 @@
+# Không yêu cầu thư viện Python bên ngoài cho ứng dụng Static Web này.
+# Có thể chạy trực tiếp bằng cách mở file `index.html` trên trình duyệt.
+# Hoặc khởi tạo một máy chủ web nội bộ cực kỳ đơn giản bằng lệnh sau:
+#
+# Python:
+#   python3 -m http.server 8000
+#
+# Node.js:
+#   npx http-server -p 8000
+#
+# Khi máy chủ đã chạy, truy cập vào http://localhost:8000

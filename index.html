@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BDPOC Workspace Dashboard</title>
+  
+  <!-- Google Fonts - Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Style Sheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modal.css">
+</head>
+<body>
+  <!-- Wallpaper Background Overlay -->
+  <div class="wallpaper-bg" id="wallpaper-bg"></div>
+  <div class="glass-overlay"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Header Widget -->
+    <header class="app-header">
+      <div class="widget-time">
+        <h1 class="clock-display" id="clock">00:00:00</h1>
+        <div class="date-display" id="date">Thứ Sáu, 12 tháng 06, 2026</div>
+      </div>
+      <div class="widget-greeting">
+        <span class="greeting-text" id="greeting">Xin chào!</span>
+      </div>
+    </header>
+
+    <!-- Search Bar Widget -->
+    <section class="search-section">
+      <div class="search-container glass-card">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="search-input" placeholder="Tìm kiếm liên kết hoặc tìm trên web..." autocomplete="off">
+        <button id="search-web-btn" class="search-web-btn" title="Tìm kiếm trên Web">
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Category Tabs Navigation -->
+    <nav class="category-nav">
+      <div class="tabs-container" id="category-tabs">
+        <!-- Tabs will be rendered here dynamically -->
+      </div>
+    </nav>
+
+    <!-- Links Grid Dashboard -->
+    <main class="dashboard-main">
+      <div class="links-grid" id="links-grid">
+        <!-- Link cards will be rendered here dynamically -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Bottom Floating Settings Button -->
+  <button class="settings-trigger-btn glass-card" id="settings-trigger-btn" title="Cài đặt">
+    <i data-lucide="settings"></i>
+  </button>
+
+  <!-- Configuration & Management Modal -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-container glass-card">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h2 class="modal-title">Bảng Điều Khiển Cài Đặt</h2>
+        <button class="modal-close-btn" id="modal-close-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Modal Nav Tabs -->
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" data-modal-tab="tab-links">
+          <i data-lucide="link"></i> Liên Kết
+        </button>
+        <button class="modal-tab-btn" data-modal-tab="tab-categories">
+          <i data-lucide="folder"></i> Danh Mục
+        </button>
+        <button class="modal-tab-btn" data-modal-tab="tab-settings">
+          <i data-lucide="sliders"></i> Cài Đặt Chung
+        </button>
+      </div>
+
+      <!-- Modal Body (Tab Contents) -->
+      <div class="modal-body">
+        
+        <!-- TAB 1: LINKS MANAGEMENT -->
+        <div class="modal-tab-content active" id="tab-links">
+          <div class="action-bar">
+            <h3>Danh sách liên kết</h3>
+            <button class="btn btn-primary btn-sm" id="add-link-btn">
+              <i data-lucide="plus"></i> Thêm Liên Kết
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="management-table">
+              <thead>
+                <tr>
+                  <th>Tên</th>
+                  <th>Danh mục</th>
+                  <th>URL</th>
+                  <th>Trạng thái Ping</th>
+                  <th class="actions-col">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="links-list-table">
+                <!-- Links list rows render dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: CATEGORIES MANAGEMENT -->
+        <div class="modal-tab-content" id="tab-categories">
+          <div class="action-bar">
+            <h3>Danh sách danh mục</h3>
+            <button class="btn btn-primary btn-sm" id="add-category-btn">
+              <i data-lucide="plus"></i> Thêm Danh Mục
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="management-table">
+              <thead>
+                <tr>
+                  <th>Biểu tượng</th>
+                  <th>Tên danh mục</th>
+                  <th>Số lượng liên kết</th>
+                  <th class="actions-col">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="categories-list-table">
+                <!-- Categories list rows render dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: GENERAL SETTINGS -->
+        <div class="modal-tab-content" id="tab-settings">
+          <h3>Cấu hình hệ thống</h3>
+          <form id="general-settings-form" class="settings-form">
+            <div class="form-group">
+              <label for="settings-title">Tiêu đề Dashboard</label>
+              <input type="text" id="settings-title" class="form-control" placeholder="Nhập tiêu đề trang...">
+            </div>
+            <div class="form-group">
+              <label for="settings-wallpaper">Hình nền (URL ảnh hoặc Gradient)</label>
+              <input type="text" id="settings-wallpaper" class="form-control" placeholder="Nhập URL hình nền...">
+              <small class="form-help">Có thể nhập URL ảnh (Unsplash) hoặc mã CSS Gradient (ví dụ: linear-gradient(135deg, #0f172a, #1e1b4b))</small>
+            </div>
+            <div class="form-group">
+              <label for="settings-engine">Công cụ tìm kiếm mặc định</label>
+              <select id="settings-engine" class="form-control">
+                <option value="google">Google</option>
+                <option value="duckduckgo">DuckDuckGo</option>
+                <option value="bing">Bing</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="settings-ping-interval">Khoảng thời gian Ping (Mini giây)</label>
+              <input type="number" id="settings-ping-interval" class="form-control" min="10000" step="5000" placeholder="60000 (1 phút)">
+            </div>
+            
+            <div class="settings-actions">
+              <button type="submit" class="btn btn-success">
+                <i data-lucide="save"></i> Lưu Cài Đặt
+              </button>
+            </div>
+          </form>
+
+          <hr class="form-divider">
+
+          <h3>Sao lưu & Khôi phục</h3>
+          <div class="backup-section">
+            <p class="backup-desc">Xuất toàn bộ cấu hình, liên kết và danh mục ra file JSON hoặc nhập lại cấu hình cũ.</p>
+            <div class="backup-buttons">
+              <button class="btn btn-info" id="export-backup-btn">
+                <i data-lucide="download"></i> Xuất Cấu Hình (Export)
+              </button>
+              <button class="btn btn-warning" id="import-backup-trigger">
+                <i data-lucide="upload"></i> Nhập Cấu Hình (Import)
+              </button>
+              <input type="file" id="import-backup-file" accept=".json" style="display: none;">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Sub-Modal: Add/Edit Link -->
+  <div class="modal-backdrop sub-modal" id="link-form-modal">
+    <div class="modal-container sub-modal-container glass-card">
+      <div class="modal-header">
+        <h3 id="link-modal-title">Thêm Liên Kết Mới</h3>
+        <button class="modal-close-btn" id="link-modal-close-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="link-form" class="modal-form">
+        <input type="hidden" id="link-id">
+        <div class="form-group">
+          <label for="link-name">Tên liên kết *</label>
+          <input type="text" id="link-name" class="form-control" required placeholder="Ví dụ: Gmail, Proxmox...">
+        </div>
+        <div class="form-group">
+          <label for="link-url">Địa chỉ URL *</label>
+          <input type="url" id="link-url" class="form-control" required placeholder="https://example.com">
+        </div>
+        <div class="form-group">
+          <label for="link-description">Mô tả ngắn</label>
+          <input type="text" id="link-description" class="form-control" placeholder="Mô tả ứng dụng/dịch vụ...">
+        </div>
+        <div class="form-group">
+          <label for="link-category">Danh mục *</label>
+          <select id="link-category" class="form-control" required>
+            <!-- Render categories options dynamically -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="link-icon">Icon URL hoặc tên Lucide Icon</label>
+          <input type="text" id="link-icon" class="form-control" placeholder="https://example.com/icon.png hoặc 'globe', 'server'...">
+          <small class="form-help">Để trống sẽ tự động lấy favicon của trang web.</small>
+        </div>
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="link-ping">
+          <label for="link-ping">Kích hoạt Ping kiểm tra trạng thái hoạt động</label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="link-form-cancel">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sub-Modal: Add/Edit Category -->
+  <div class="modal-backdrop sub-modal" id="category-form-modal">
+    <div class="modal-container sub-modal-container glass-card">
+      <div class="modal-header">
+        <h3 id="category-modal-title">Thêm Danh Mục Mới</h3>
+        <button class="modal-close-btn" id="category-modal-close-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="category-form" class="modal-form">
+        <input type="hidden" id="category-id">
+        <div class="form-group">
+          <label for="category-name">Tên danh mục *</label>
+          <input type="text" id="category-name" class="form-control" required placeholder="Ví dụ: Công Việc, Giải Trí...">
+        </div>
+        <div class="form-group">
+          <label for="category-icon">Lucide Icon (Tên icon)</label>
+          <input type="text" id="category-icon" class="form-control" placeholder="Ví dụ: briefcase, tool, video, globe...">
+          <small class="form-help">Xem danh sách tên tại lucide.dev (ví dụ: folder, activity, server)</small>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="category-form-cancel">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script Modules -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
